@@ -10,5 +10,13 @@ resource "aws_efs_replication_configuration" "efs_replication_configurations" {
     kms_key_id             = each.value.destination.kms_key_id
     region                 = each.value.destination.region
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
